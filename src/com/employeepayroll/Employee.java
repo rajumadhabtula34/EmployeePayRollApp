@@ -23,6 +23,14 @@ public class Employee {
         this.salary = salary;
         this.account = account;
     }
+    public Employee(String employeeId,String name,String email,String phone,double salary) {
+
+        this.employeeId = employeeId;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.salary = salary;
+    }
 
     @Override
     public String toString() {
@@ -35,4 +43,19 @@ public class Employee {
                 "\nSalary      : " + salary +
                 "\n" + account;
     }
+
+	public String getEmployeeId() {
+		// TODO Auto-generated method stub
+		return employeeId;
+	}
+
+	public String getName() {
+		// TODO Auto-generated method stub
+		return name;
+	}
+
+	public double getSalary() {
+		// TODO Auto-generated method stub
+		return salary;
+	}
 }

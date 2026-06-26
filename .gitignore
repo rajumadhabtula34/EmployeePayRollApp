@@ -19,7 +19,6 @@
 # Build folders
 bin/
 out/
-
 target/
 
 # OS generated files
