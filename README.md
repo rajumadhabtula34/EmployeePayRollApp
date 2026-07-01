@@ -1,63 +1,101 @@
-# UC3 - Payslip Generation
-
-## Description
-Implemented the Payslip Generation feature for the Employee Payroll Application. This use case calculates salary components, applies statutory deductions, and generates a formatted monthly payslip for an employee.
+# Use Case 4 – Payslip Print / Download
 
 ## Objective
-- Generate a monthly employee payslip.
-- Calculate salary components.
-- Apply deductions such as PF and Tax.
-- Display the gross and net salary in a formatted payslip.
+
+Implement a secure payslip download feature that creates an independent copy of the generated payslip before saving it to the user's system. This ensures that the original payroll data remains unchanged while supporting future enhancements such as PDF generation and version control.
+
+---
 
 ## Features
-- Basic Salary Calculation
-- HRA Calculation (20%)
-- DA Calculation (10%)
-- PF Deduction (12%)
-- Tax Deduction (5%)
-- Gross Salary Calculation
-- Net Salary Calculation
-- Formatted Payslip Generation
 
-## OOP Concepts Used
-- Composition
-- Aggregation
-- Encapsulation
-- Method Overriding (`toString()`)
+* Clone the original payslip object
+* Implement `equals()` and `hashCode()` for proper object comparison
+* Generate unique filenames using employee name and timestamp
+* Save payslip as a downloadable text file
+* Maintain immutable payslip data
+* Support download expiry validation
+* Preserve original payroll records
 
-## Classes
-- Employee
-- SalaryComponents
-- Payslip
-- PayrollService
-- EmployeePayrollMain
+---
 
-## Relationships
-- **Aggregation:** Payslip has an Employee.
-- **Composition:** Payslip creates and owns SalaryComponents.
+## Technologies Used
 
-## Sample Output
+* Java
+* Object-Oriented Programming
+* File I/O
+* Cloneable Interface
+* Collections
+* Exception Handling
 
+---
+
+## Concepts Covered
+
+* Object Cloning
+* Deep vs Shallow Copy
+* Immutable Objects
+* File Handling
+* Object Comparison
+* Unique File Naming
+* Download Validation
+
+---
+
+## Project Flow
+
+Employee Login
+
+↓
+
+Generate Payslip
+
+↓
+
+Clone Payslip
+
+↓
+
+Validate Payslip Data
+
+↓
+
+Generate Unique Filename
+
+↓
+
+Save to File
+
+↓
+
+Download Complete
+
+---
+
+## Benefits
+
+* Original payslip data cannot be modified.
+* Every download creates an independent copy.
+* Unique filenames prevent overwriting existing files.
+* Ready for future PDF export support.
+* Supports version control and audit tracking.
+* Demonstrates Java File I/O and object cloning concepts.
+
+---
+
+## Future Enhancements
+
+* PDF generation using iText or Apache PDFBox
+* Password-protected payslips
+* Digital signature support
+* Cloud storage integration
+* Download history
+* Email payslip directly to employees
+
+---
+
+## Output
+
+```text
+Payslip downloaded successfully.
+File: Raju_20260701_153520.txt
 ```
-=========== MONTHLY PAYSLIP ===========
-
-Employee ID   : EMP1001
-Employee Name : Ram Raj
-
----------------------------------------
-
-Basic Salary  : 50000.0
-HRA           : 10000.0
-DA            : 5000.0
-Gross Salary  : 65000.0
-
-PF            : 6000.0
-Tax           : 2500.0
-
----------------------------------------
-
-Net Salary    : 56500.0
-```
-
-## Author
-**Ram Raj**

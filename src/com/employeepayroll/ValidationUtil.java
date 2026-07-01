@@ -13,6 +13,7 @@ public class ValidationUtil {
 	}
 	public static boolean validPhoneNumber(String number) {
 		  return  number.matches("^[6-9]\\d{9}$");
+		  
 	}
 	public static boolean validatePhone(String phone) {
 		// TODO Auto-generated method stub
