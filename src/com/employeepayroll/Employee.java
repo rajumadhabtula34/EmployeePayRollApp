@@ -58,4 +58,14 @@ public class Employee {
 		// TODO Auto-generated method stub
 		return salary;
 	}
+
+	public String getEmail() {
+		// TODO Auto-generated method stub
+		return email;
+	}
+
+	public String getPhone() {
+		// TODO Auto-generated method stub
+		return phone;
+	}
 }

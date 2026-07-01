@@ -1,8 +1,5 @@
 package com.employeepayroll;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class EmployeePayrollMain {
 
     public static void main(String[] args) {
@@ -15,25 +12,24 @@ public class EmployeePayrollMain {
                         "9876543210",
                         50000);
 
-        PayrollService payrollService =
-                new PayrollService();
+        ValidationService validator =
+                new ValidationService();
 
-        List<PaySlip> paySlips =
-                new ArrayList<>();
+        try {
 
-        for (int i = 0; i < 5; i++) {
+            validator.validateEmployee(employee,
+                    "Ram@1234");
 
-            PaySlip paySlip =
-                    payrollService.generatePayslip(employee);
-
-            paySlips.add(paySlip);
+            System.out.println("Validation Successful");
 
         }
 
-        DashboardService dashboardService =
-                new DashboardService();
+        catch (Exception e) {
 
-        dashboardService.loadDashboard(paySlips);
+            System.out.println(e.getMessage());
+
+        }
 
     }
+
 }

@@ -1,137 +1,120 @@
-# Use Case 5 – Dashboard Display
+# Use Case 6 – Input Validation
 
 ## Objective
 
-Develop a personalized payroll dashboard that provides employees with an interactive summary of their payroll information. The dashboard displays recent payslips, Year-to-Date (YTD) earnings, and uses object-oriented design principles to support multiple dashboard implementations.
+Implement a centralized validation system to verify employee input before processing payroll operations. The validation service ensures that employee details follow predefined formats using regular expressions and custom exceptions, preventing invalid data from entering the system.
 
 ---
 
 ## Features
 
-* Display the latest three payslips
-* Show Year-to-Date (YTD) earnings summary
-* Dashboard implementation using interfaces
-* Runtime dashboard type identification using `getClass()`
-* Sort payslips using `Comparator`
-* Process payroll data using Java Stream API
-* Dashboard creation using the Abstract Factory pattern
-* Easily extensible for additional dashboard types
+* Validate employee ID format
+* Validate email address using RegEx
+* Validate phone number format
+* Validate password strength
+* Fail-fast validation approach
+* User-friendly error messages
+* Centralized validation service
 
 ---
 
 ## Technologies Used
 
 * Java
-* Object-Oriented Programming (OOP)
-* Collections Framework
-* Stream API
-* Comparator
-* Interface
-* Abstract Factory Pattern
+* Exception Handling
+* Custom Exceptions
+* Regular Expressions (RegEx)
+* Object-Oriented Programming
 
 ---
 
-## OOP Concepts Covered
+## Concepts Covered
 
-* Interface Implementation
-* Runtime Type Checking (`getClass()`)
-* Collections Processing
-* Stream API
-* Comparator Sorting
-* Abstract Factory Design Pattern
-* Method Overriding
-* Encapsulation
+* Exception Inheritance
+* Custom Exception Classes
+* RegEx Pattern Matching
+* Input Sanitization
+* Fail-Fast Validation
+* Centralized Validation Logic
+
+---
+
+## Validation Rules
+
+* Employee ID: `EMP` followed by 4 digits (Example: `EMP1001`)
+* Email: Standard email format
+* Phone Number: 10 digits starting with 6–9
+* Password:
+
+  * Minimum 8 characters
+  * At least one uppercase letter
+  * At least one lowercase letter
+  * At least one digit
+  * At least one special character
 
 ---
 
 ## Project Flow
 
-Employee Login
+User Input
 
 ↓
 
-Dashboard Service
+Validation Service
 
 ↓
 
-Dashboard Factory
+RegEx Verification
 
 ↓
 
-Load Employee Dashboard
+Valid → Continue Processing
+
+OR
+
+Invalid → Throw Custom Exception
 
 ↓
 
-Process Payslip Collection
-
-↓
-
-Sort Recent Payslips
-
-↓
-
-Calculate YTD Earnings
-
-↓
-
-Display Dashboard
+Display User-Friendly Error Message
 
 ---
 
-## Advantages
+## Benefits
 
-* Modular dashboard architecture
-* Supports multiple dashboard implementations
-* Efficient payroll processing using Stream API
-* Runtime selection of dashboard implementations
-* Clean separation of business logic
-* Easy to extend with analytics and reporting features
-* Reusable and maintainable code
+* Prevents invalid data entry
+* Improves application reliability
+* Reusable validation methods
+* Consistent error handling
+* Easy to extend with new validation rules
 
 ---
 
-## Output
+## Sample Output
 
 ```text
-Dashboard Type : EmployeeDashboard
+Validation Successful
+```
 
-========================================
-       EMPLOYEE PAYROLL DASHBOARD
-========================================
+Or, for invalid input:
 
-Recent Payslips (Top 3)
-
-Employee ID : EMP1001
-Name        : Ram Raj
-Net Salary  : 62500.0
-
-Employee ID : EMP1001
-Name        : Ram Raj
-Net Salary  : 62500.0
-
-Employee ID : EMP1001
-Name        : Ram Raj
-Net Salary  : 62500.0
-
-----------------------------------------
-YTD Earnings : 312500.0
-----------------------------------------
+```text
+Invalid Email Format
 ```
 
 ---
 
 ## Future Enhancements
 
-* Monthly payroll analytics
-* Interactive graphical dashboard
-* Employee-wise filtering
-* Department-wise payroll reports
-* Export dashboard as PDF
-* Real-time payroll updates
-* Web-based dashboard using Spring Boot and React
+* Aadhaar validation
+* PAN validation
+* Date of joining validation
+* Salary range validation
+* International phone number support
+* Client-side validation for web applications
 
 ---
 
 ## Conclusion
 
-This use case demonstrates how Java interfaces, the Stream API, Comparator, runtime type checking, and the Abstract Factory pattern can be combined to build a scalable and extensible payroll dashboard. The implementation provides employees with a concise overview of their payroll details while maintaining a clean, modular architecture that can be enhanced with future reporting and analytics features.
+This use case demonstrates robust input validation using Java custom exceptions and regular expressions. It centralizes validation logic, enforces consistent input rules, and improves application security and reliability through fail-fast validation.
