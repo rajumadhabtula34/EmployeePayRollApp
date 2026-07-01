@@ -1,28 +1,39 @@
 package com.employeepayroll;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EmployeePayrollMain {
 
     public static void main(String[] args) {
 
-        // Create Employee
-        Employee employee = new Employee(
-                "EMP1001",
-                "Ram Raj",
-                "ram@gmail.com",
-                "9876543210",
-                50000
-        );
+        Employee employee =
+                new Employee(
+                        "EMP1001",
+                        "Ram Raj",
+                        "ram@gmail.com",
+                        "9876543210",
+                        50000);
 
-        // Generate Payslip
-        PayrollService payrollService = new PayrollService();
-        PaySlip paySlip = payrollService.generatePayslip(employee);
+        PayrollService payrollService =
+                new PayrollService();
 
-        // Display Payslip
-        System.out.println(paySlip);
+        List<PaySlip> paySlips =
+                new ArrayList<>();
 
-        // Download Payslip
-        FileService fileService = new FileService();
-        fileService.downloadPayslip(paySlip);
+        for (int i = 0; i < 5; i++) {
+
+            PaySlip paySlip =
+                    payrollService.generatePayslip(employee);
+
+            paySlips.add(paySlip);
+
+        }
+
+        DashboardService dashboardService =
+                new DashboardService();
+
+        dashboardService.loadDashboard(paySlips);
 
     }
 }

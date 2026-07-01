@@ -1,43 +1,46 @@
-# Use Case 4 – Payslip Print / Download
+# Use Case 5 – Dashboard Display
 
 ## Objective
 
-Implement a secure payslip download feature that creates an independent copy of the generated payslip before saving it to the user's system. This ensures that the original payroll data remains unchanged while supporting future enhancements such as PDF generation and version control.
+Develop a personalized payroll dashboard that provides employees with an interactive summary of their payroll information. The dashboard displays recent payslips, Year-to-Date (YTD) earnings, and uses object-oriented design principles to support multiple dashboard implementations.
 
 ---
 
 ## Features
 
-* Clone the original payslip object
-* Implement `equals()` and `hashCode()` for proper object comparison
-* Generate unique filenames using employee name and timestamp
-* Save payslip as a downloadable text file
-* Maintain immutable payslip data
-* Support download expiry validation
-* Preserve original payroll records
+* Display the latest three payslips
+* Show Year-to-Date (YTD) earnings summary
+* Dashboard implementation using interfaces
+* Runtime dashboard type identification using `getClass()`
+* Sort payslips using `Comparator`
+* Process payroll data using Java Stream API
+* Dashboard creation using the Abstract Factory pattern
+* Easily extensible for additional dashboard types
 
 ---
 
 ## Technologies Used
 
 * Java
-* Object-Oriented Programming
-* File I/O
-* Cloneable Interface
-* Collections
-* Exception Handling
+* Object-Oriented Programming (OOP)
+* Collections Framework
+* Stream API
+* Comparator
+* Interface
+* Abstract Factory Pattern
 
 ---
 
-## Concepts Covered
+## OOP Concepts Covered
 
-* Object Cloning
-* Deep vs Shallow Copy
-* Immutable Objects
-* File Handling
-* Object Comparison
-* Unique File Naming
-* Download Validation
+* Interface Implementation
+* Runtime Type Checking (`getClass()`)
+* Collections Processing
+* Stream API
+* Comparator Sorting
+* Abstract Factory Design Pattern
+* Method Overriding
+* Encapsulation
 
 ---
 
@@ -47,55 +50,88 @@ Employee Login
 
 ↓
 
-Generate Payslip
+Dashboard Service
 
 ↓
 
-Clone Payslip
+Dashboard Factory
 
 ↓
 
-Validate Payslip Data
+Load Employee Dashboard
 
 ↓
 
-Generate Unique Filename
+Process Payslip Collection
 
 ↓
 
-Save to File
+Sort Recent Payslips
 
 ↓
 
-Download Complete
+Calculate YTD Earnings
+
+↓
+
+Display Dashboard
 
 ---
 
-## Benefits
+## Advantages
 
-* Original payslip data cannot be modified.
-* Every download creates an independent copy.
-* Unique filenames prevent overwriting existing files.
-* Ready for future PDF export support.
-* Supports version control and audit tracking.
-* Demonstrates Java File I/O and object cloning concepts.
-
----
-
-## Future Enhancements
-
-* PDF generation using iText or Apache PDFBox
-* Password-protected payslips
-* Digital signature support
-* Cloud storage integration
-* Download history
-* Email payslip directly to employees
+* Modular dashboard architecture
+* Supports multiple dashboard implementations
+* Efficient payroll processing using Stream API
+* Runtime selection of dashboard implementations
+* Clean separation of business logic
+* Easy to extend with analytics and reporting features
+* Reusable and maintainable code
 
 ---
 
 ## Output
 
 ```text
-Payslip downloaded successfully.
-File: Raju_20260701_153520.txt
+Dashboard Type : EmployeeDashboard
+
+========================================
+       EMPLOYEE PAYROLL DASHBOARD
+========================================
+
+Recent Payslips (Top 3)
+
+Employee ID : EMP1001
+Name        : Ram Raj
+Net Salary  : 62500.0
+
+Employee ID : EMP1001
+Name        : Ram Raj
+Net Salary  : 62500.0
+
+Employee ID : EMP1001
+Name        : Ram Raj
+Net Salary  : 62500.0
+
+----------------------------------------
+YTD Earnings : 312500.0
+----------------------------------------
 ```
+
+---
+
+## Future Enhancements
+
+* Monthly payroll analytics
+* Interactive graphical dashboard
+* Employee-wise filtering
+* Department-wise payroll reports
+* Export dashboard as PDF
+* Real-time payroll updates
+* Web-based dashboard using Spring Boot and React
+
+---
+
+## Conclusion
+
+This use case demonstrates how Java interfaces, the Stream API, Comparator, runtime type checking, and the Abstract Factory pattern can be combined to build a scalable and extensible payroll dashboard. The implementation provides employees with a concise overview of their payroll details while maintaining a clean, modular architecture that can be enhanced with future reporting and analytics features.
